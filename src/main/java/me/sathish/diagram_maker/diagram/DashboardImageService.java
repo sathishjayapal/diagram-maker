@@ -131,6 +131,8 @@ public class DashboardImageService {
                 .yAxisTitle("Value")
                 .build();
         chart.getStyler().setLegendVisible(false);
+        // Exact values are printed in the metrics line under the chart; XChart's bar labels were unreliable.
+        chart.getStyler().setSeriesColors(new Color[] {new Color(59, 130, 246)});
         chart.getStyler().setChartBackgroundColor(Color.WHITE);
         chart.getStyler().setPlotBackgroundColor(Color.WHITE);
         chart.getStyler().setAxisTitleFont(new Font("SansSerif", Font.PLAIN, 12));
@@ -140,8 +142,9 @@ public class DashboardImageService {
         final List<Number> values = new ArrayList<>();
         if (metrics != null) {
             addMetric(categories, values, "Distance (mi)", metrics.getTotalDistanceMiles());
-            addMetric(categories, values, "Avg HR", metrics.getAverageHeartRate());
-            addMetric(categories, values, "Calories", metrics.getTotalCalories());
+            addMetric(categories, values, "Avg HR (bpm)", metrics.getAverageHeartRate());
+            // Calories (thousands) would dwarf distance and heart rate on a shared axis; it is already shown in
+            // the metrics line below the chart.
         }
 
         if (!categories.isEmpty()) {

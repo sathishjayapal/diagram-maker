@@ -23,6 +23,10 @@ spring:
           mcp-endpoint: /mcp
   docker:
     compose:
+      # docker-compose.yml here defines the app itself (production profile, VM analyzer URL). Letting Spring Boot
+      # run it on every start launched a second copy on :8091 that shadowed the IDE run. Opt in with
+      # SPRING_DOCKER_COMPOSE_ENABLED=true.
+      enabled: ${SPRING_DOCKER_COMPOSE_ENABLED:false}
       lifecycle-management: start-only
 server:
   tomcat:
